@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", "Noto Sans Kannada", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", "Noto Sans Kannada", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* KRISHI SENSE AI — Unified Premium Dark Theme Palette */
+  --color-midnight-forest: #07130F;
+  --color-deep-forest: #0B1D16;
+  --color-card-forest: #10251C;
+  --color-elevated-forest: #142D22;
+  --color-electric-emerald: #19C37D;
+  --color-soft-emerald: #6EE7B7;
+  --color-harvest-gold: #E8B44F;
+  --color-text-primary: #F3F8F4;
+  --color-text-secondary: #A6B8AC;
+  --color-border-green: #254434;
+
+  /* Mapped legacy aliases so all screens inherit unified dark tokens */
+  --color-forest: #19C37D;
+  --color-midnight: #07130F;
+  --color-obsidian: #050E0B;
+  --color-emerald-deep: #142D22;
+  --color-emerald-signal: #19C37D;
+  --color-cyan-accent: #6EE7B7;
+  --color-fresh: #19C37D;
+  --color-sage: #142D22;
+  --color-ivory: #07130F;
+  --color-gold: #E8B44F;
+  --color-ink: #F3F8F4;
+  --color-muted: #A6B8AC;
+  --color-line: #254434;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Surface Tokens */
+  --ks-bg-primary: #07130F;
+  --ks-bg-secondary: #0B1D16;
+  --ks-bg-card: #10251C;
+  --ks-bg-elevated: #142D22;
+
+  /* Accent Tokens */
+  --ks-accent-primary: #19C37D;
+  --ks-accent-secondary: #6EE7B7;
+  --ks-accent-harvest: #E8B44F;
+
+  /* Text Tokens */
+  --ks-text-primary: #F3F8F4;
+  --ks-text-secondary: #A6B8AC;
+  --ks-text-muted: rgba(166, 184, 172, 0.72);
+
+  /* Border Tokens */
+  --ks-border-subtle: #254434;
+  --ks-border-strong: rgba(25, 195, 125, 0.45);
+  --ks-border-white: rgba(243, 248, 244, 0.08);
+
+  /* Radii & Shadows */
+  --ks-radius-sm: 0.625rem;
+  --ks-radius-md: 1rem;
+  --ks-radius-lg: 1.5rem;
+  --ks-radius-xl: 2rem;
+
+  --ks-shadow-card: 0 18px 48px -20px rgba(2, 10, 7, 0.72);
+  --ks-shadow-elevated: 0 28px 70px -24px rgba(1, 8, 5, 0.88);
+  --ks-shadow-emerald-glow: 0 0 0 1px rgba(25, 195, 125, 0.28), 0 16px 40px -16px rgba(25, 195, 125, 0.22);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--ks-text-primary);
+    background-color: var(--ks-bg-primary);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--ks-bg-primary);
+    color: var(--ks-text-primary);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  h1, h2 {
+    text-wrap: balance;
+  }
+
+  input, select, textarea {
+    color-scheme: dark;
+  }
+
+  option {
+    background-color: #0B1D16;
+    color: #F3F8F4;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Reusable dark surfaces & hairline utilities */
+.ks-surface-card {
+  background-color: var(--ks-bg-card);
+  border: 1px solid var(--ks-border-subtle);
+  box-shadow: var(--ks-shadow-card);
+}
+
+.ks-surface-elevated {
+  background-color: var(--ks-bg-elevated);
+  border: 1px solid var(--ks-border-subtle);
+  box-shadow: var(--ks-shadow-elevated);
+}
+
+.ks-surface-deep {
+  background-color: var(--ks-bg-secondary);
+  border: 1px solid var(--ks-border-subtle);
+}
+
+.ks-hairline {
+  border-color: var(--ks-border-subtle);
+}
+
+@keyframes ksKenBurnsSlow {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.08) translate3d(-0.8%, -0.6%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ksVoiceWave {
+  0%, 100% {
+    transform: scaleY(0.35);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.ks-ken-burns {
+  animation: ksKenBurnsSlow 28s ease-in-out infinite;
+  will-change: transform;
+}
+
+.ks-voice-bar {
+  animation: ksVoiceWave 1.4s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ks-ken-burns,
+  .ks-voice-bar {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
